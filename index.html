@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario de Búsqueda de Propiedad — GACOM</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #1a2744;
+      --gold:   #b8972a;
+      --gold-light: #d4af37;
+      --bg:     #f5f3ef;
+      --card:   #ffffff;
+      --border: #ddd8cf;
+      --muted:  #8a8680;
+      --text:   #2c2c2c;
+      --error:  #c0392b;
+      --radius: 12px;
+      --shadow: 0 4px 32px rgba(0,0,0,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 32px 16px 64px;
+      line-height: 1.6;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--card);
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* ── Header ── */
+    .card-header {
+      text-align: center;
+    }
+
+    /* Zona blanca del logo */
+    .logo-zone {
+      background: #ffffff;
+      padding: 28px 32px 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Zona oscura del título */
+    .title-zone {
+      background: linear-gradient(135deg, var(--navy) 0%, #253563 100%);
+      padding: 24px 32px 32px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .logo-img {
+      max-height: 80px;
+      max-width: 260px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .logo-fallback {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: var(--navy);
+      display: none;
+    }
+
+    .card-header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.01em;
+      margin-bottom: 10px;
+    }
+
+    .gold-bar {
+      width: 48px;
+      height: 3px;
+      background: var(--gold-light);
+      margin: 0 auto 16px;
+      border-radius: 2px;
+    }
+
+    .card-header p {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.78);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ── Form body ── */
+    .card-body {
+      padding: 36px 32px 40px;
+    }
+
+    @media (max-width: 520px) {
+      .card-body { padding: 24px 18px 32px; }
+      .card-header { padding: 28px 18px 24px; }
+      .card-header h1 { font-size: 1.2rem; }
+    }
+
+    /* ── Section divider ── */
+    .section-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 32px 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── Field groups ── */
+    .field { margin-bottom: 22px; }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 7px;
+    }
+
+    .field .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ── Inputs / textareas ── */
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fafaf8;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="tel"]:focus,
+    input[type="number"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(26,39,68,0.09);
+      background: #fff;
+    }
+
+    input.invalid, select.invalid, textarea.invalid {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(192,57,43,0.10);
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a8680' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 42px;
+      cursor: pointer;
+    }
+
+    /* ── Budget row ── */
+    .budget-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 400px) {
+      .budget-row { grid-template-columns: 1fr; }
+    }
+
+    .budget-row .sub-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    /* ── Pill radio / checkbox groups ── */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-group input[type="radio"],
+    .pill-group input[type="checkbox"] {
+      display: none;
+    }
+
+    .pill-group label {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 30px;
+      border: 1.5px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s;
+      user-select: none;
+      background: #fafaf8;
+    }
+
+    .pill-group input[type="radio"]:checked + label,
+    .pill-group input[type="checkbox"]:checked + label {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .pill-group label:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .pill-group.invalid label {
+      border-color: var(--error);
+    }
+
+    /* ── Submit button ── */
+    .btn-submit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 24px;
+      margin-top: 36px;
+      background: linear-gradient(135deg, #25d366 0%, #1ebe5d 100%);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 16px rgba(37,211,102,0.30);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(37,211,102,0.40);
+    }
+
+    .btn-submit:active { transform: translateY(0); }
+
+    .btn-submit svg { flex-shrink: 0; }
+
+    /* ── Validation message ── */
+    #msg-validacion {
+      display: none;
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      font-size: 0.88rem;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    #msg-validacion.error {
+      display: block;
+      background: #fdf0ef;
+      border: 1.5px solid #e8b4b0;
+      color: var(--error);
+    }
+
+    #msg-validacion.success {
+      display: block;
+      background: #edfaf3;
+      border: 1.5px solid #a8e6c1;
+      color: #1a7a3f;
+    }
+
+    /* ── Footer ── */
+    .card-footer {
+      text-align: center;
+      padding: 18px 24px 28px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Header -->
+  <div class="card-header">
+    <!-- Zona blanca: logo en colores originales -->
+    <div class="logo-zone">
+      <div class="logo-wrap">
+        <img
+          class="logo-img"
+          src="gacom-logo.png"
+          alt="GACOM Inmobiliaria"
+          onerror="this.style.display='none'; document.querySelector('.logo-fallback').style.display='block';"
+        />
+        <span class="logo-fallback">GACOM</span>
+      </div>
+    </div>
+    <!-- Zona oscura: título -->
+    <div class="title-zone">
+      <h1>Cuestionario de Búsqueda de Propiedad</h1>
+      <div class="gold-bar"></div>
+      <p>Completa esta información para poder enviarte opciones que realmente se adapten a lo que estás buscando.</p>
+    </div>
+  </div>
+
+  <!-- Form body -->
+  <div class="card-body">
+    <form id="formGacom" novalidate>
+
+      <!-- SECCIÓN: Datos de contacto -->
+      <div class="section-title">Datos de contacto</div>
+
+      <div class="field">
+        <label for="nombre">Nombre completo *</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" />
+      </div>
+
+      <div class="field">
+        <label for="telefono">Teléfono / WhatsApp *</label>
+        <input type="tel" id="telefono" name="telefono" placeholder="Ej. 8112345678" />
+      </div>
+
+      <!-- SECCIÓN: Lo que buscas -->
+      <div class="section-title">Lo que buscas</div>
+
+      <!-- 3. Tipo de operación -->
+      <div class="field" id="field-operacion">
+        <label>¿Buscas propiedad en venta o renta? *</label>
+        <div class="pill-group" id="operacion-group">
+          <input type="radio" name="operacion" id="op-venta"  value="Venta" />
+          <label for="op-venta">Venta</label>
+
+          <input type="radio" name="operacion" id="op-renta"  value="Renta" />
+          <label for="op-renta">Renta</label>
+
+          <input type="radio" name="operacion" id="op-ambas"  value="Ambas opciones" />
+          <label for="op-ambas">Ambas opciones</label>
+        </div>
+      </div>
+
+      <!-- 4. Tipo de propiedad -->
+      <div class="field" id="field-tipo">
+        <label>¿Qué tipo de propiedad buscas? *</label>
+        <div class="pill-group" id="tipo-group">
+          <input type="radio" name="tipo" id="tp-casa"       value="Casa" />
+          <label for="tp-casa">Casa</label>
+
+          <input type="radio" name="tipo" id="tp-depto"      value="Departamento" />
+          <label for="tp-depto">Departamento</label>
+
+          <input type="radio" name="tipo" id="tp-estrenar"   value="Casa para estrenar" />
+          <label for="tp-estrenar">Casa para estrenar</label>
+
+          <input type="radio" name="tipo" id="tp-preventa"   value="Preventa" />
+          <label for="tp-preventa">Preventa</label>
+
+          <input type="radio" name="tipo" id="tp-terreno"    value="Terreno" />
+          <label for="tp-terreno">Terreno</label>
+
+          <input type="radio" name="tipo" id="tp-local"      value="Local comercial" />
+          <label for="tp-local">Local comercial</label>
+
+          <input type="radio" name="tipo" id="tp-oficina"    value="Oficina" />
+          <label for="tp-oficina">Oficina</label>
+
+          <input type="radio" name="tipo" id="tp-otro"       value="Otro" />
+          <label for="tp-otro">Otro</label>
+        </div>
+      </div>
+
+      <!-- 5. Presupuesto -->
+      <div class="field" id="field-presupuesto">
+        <label>¿Cuál es tu presupuesto aproximado? *</label>
+        <div class="budget-row">
+          <div>
+            <span class="sub-label">Precio mínimo (MXN)</span>
+            <input type="number" id="pres-min" name="pres-min" placeholder="Ej. 1,500,000" min="0" />
+          </div>
+          <div>
+            <span class="sub-label">Precio máximo (MXN)</span>
+            <input type="number" id="pres-max" name="pres-max" placeholder="Ej. 3,000,000" min="0" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Zona -->
+      <div class="field">
+        <label for="zona">¿En qué zona o ubicación estás buscando? *</label>
+        <input
+          type="text"
+          id="zona"
+          name="zona"
+          placeholder="Ej. San Pedro, Carretera Nacional, Cumbres, Santa Catarina, Monterrey Centro…"
+        />
+      </div>
+
+      <!-- SECCIÓN: Detalles adicionales -->
+      <div class="section-title">Detalles adicionales</div>
+
+      <!-- 7. Tiempo estimado -->
+      <div class="field">
+        <label>¿Cuándo piensas adquirir o rentar la propiedad?</label>
+        <div class="pill-group">
+          <input type="radio" name="tiempo" id="tm-inmediato"   value="De inmediato" />
+          <label for="tm-inmediato">De inmediato</label>
+
+          <input type="radio" name="tiempo" id="tm-1a3"         value="En 1 a 3 meses" />
+          <label for="tm-1a3">En 1 a 3 meses</label>
+
+          <input type="radio" name="tiempo" id="tm-3a6"         value="En 3 a 6 meses" />
+          <label for="tm-3a6">En 3 a 6 meses</label>
+
+          <input type="radio" name="tiempo" id="tm-6mas"        value="En 6 meses o más" />
+          <label for="tm-6mas">En 6 meses o más</label>
+
+          <input type="radio" name="tiempo" id="tm-explorando"  value="Solo estoy explorando opciones" />
+          <label for="tm-explorando">Solo estoy explorando opciones</label>
+        </div>
+      </div>
+
+      <!-- 8. Uso principal -->
+      <div class="field">
+        <label>¿Cuál será el uso principal de la propiedad?</label>
+        <div class="pill-group">
+          <input type="radio" name="uso" id="us-familia"     value="Para vivir en familia" />
+          <label for="us-familia">Para vivir en familia</label>
+
+          <input type="radio" name="uso" id="us-joven"       value="Para una persona joven" />
+          <label for="us-joven">Para una persona joven</label>
+
+          <input type="radio" name="uso" id="us-inversion"   value="Para inversión" />
+          <label for="us-inversion">Para inversión</label>
+
+          <input type="radio" name="uso" id="us-escuelas"    value="Cerca de escuelas" />
+          <label for="us-escuelas">Cerca de escuelas</label>
+
+          <input type="radio" name="uso" id="us-trabajo"     value="Cerca del trabajo" />
+          <label for="us-trabajo">Cerca del trabajo</label>
+
+          <input type="radio" name="uso" id="us-rentar"      value="Para rentarla" />
+          <label for="us-rentar">Para rentarla</label>
+
+          <input type="radio" name="uso" id="us-otro"        value="Otro" />
+          <label for="us-otro">Otro</label>
+        </div>
+      </div>
+
+      <!-- SECCIÓN: Características del inmueble -->
+      <div class="section-title">Características del inmueble</div>
+
+      <!-- 9. Recámaras -->
+      <div class="field">
+        <label>¿Cuántas recámaras necesitas?</label>
+        <div class="pill-group">
+          <input type="radio" name="recamaras" id="rc-1"      value="1 recámara" />
+          <label for="rc-1">1</label>
+
+          <input type="radio" name="recamaras" id="rc-2"      value="2 recámaras" />
+          <label for="rc-2">2</label>
+
+          <input type="radio" name="recamaras" id="rc-3"      value="3 recámaras" />
+          <label for="rc-3">3</label>
+
+          <input type="radio" name="recamaras" id="rc-4"      value="4 recámaras o más" />
+          <label for="rc-4">4 o más</label>
+
+          <input type="radio" name="recamaras" id="rc-na"     value="No aplica" />
+          <label for="rc-na">No aplica</label>
+        </div>
+      </div>
+
+      <!-- 10. Baños -->
+      <div class="field">
+        <label>¿Cuántos baños necesitas?</label>
+        <div class="pill-group">
+          <input type="radio" name="banos" id="bn-1"     value="1 baño" />
+          <label for="bn-1">1</label>
+
+          <input type="radio" name="banos" id="bn-2"     value="2 baños" />
+          <label for="bn-2">2</label>
+
+          <input type="radio" name="banos" id="bn-3"     value="3 baños" />
+          <label for="bn-3">3</label>
+
+          <input type="radio" name="banos" id="bn-4"     value="4 baños o más" />
+          <label for="bn-4">4 o más</label>
+
+          <input type="radio" name="banos" id="bn-na"    value="No aplica" />
+          <label for="bn-na">No aplica</label>
+        </div>
+      </div>
+
+      <!-- 11. Estacionamiento -->
+      <div class="field">
+        <label>¿Necesitas estacionamiento?</label>
+        <div class="pill-group">
+          <input type="radio" name="estacionamiento" id="est-1"  value="Sí, 1 cajón" />
+          <label for="est-1">Sí, 1 cajón</label>
+
+          <input type="radio" name="estacionamiento" id="est-2"  value="Sí, 2 cajones" />
+          <label for="est-2">Sí, 2 cajones</label>
+
+          <input type="radio" name="estacionamiento" id="est-3"  value="Sí, 3 o más cajones" />
+          <label for="est-3">Sí, 3 o más cajones</label>
+
+          <input type="radio" name="estacionamiento" id="est-no" value="No es necesario" />
+          <label for="est-no">No es necesario</label>
+        </div>
+      </div>
+
+      <!-- SECCIÓN: Notas finales -->
+      <div class="section-title">Notas finales</div>
+
+      <!-- 12. Requisitos especiales -->
+      <div class="field">
+        <label for="requisitos">¿Tienes algún requisito especial?</label>
+        <textarea
+          id="requisitos"
+          name="requisitos"
+          placeholder="Ej. jardín, terraza, amenidades, seguridad, pet friendly, cerca de escuelas, elevador, planta baja, etc."
+        ></textarea>
+      </div>
+
+      <!-- 13. Comentarios -->
+      <div class="field">
+        <label for="comentarios">Comentarios adicionales</label>
+        <textarea
+          id="comentarios"
+          name="comentarios"
+          placeholder="Cualquier otro detalle que quieras compartir con nosotros..."
+        ></textarea>
+      </div>
+
+      <!-- Botón WhatsApp -->
+      <button type="button" class="btn-submit" onclick="enviarWhatsApp()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Enviar información por WhatsApp
+      </button>
+
+      <!-- Mensaje de validación -->
+      <div id="msg-validacion"></div>
+
+    </form>
+  </div>
+
+  <div class="card-footer">
+    GACOM Inmobiliaria &nbsp;·&nbsp; Toda tu información es confidencial y solo será usada para enviarte opciones de propiedades.
+  </div>
+</div>
+
+<script>
+  /* ────────────────────────────────────────────────
+     CONFIGURACIÓN — edita solo esta variable
+  ──────────────────────────────────────────────── */
+  const numeroWhatsApp = '528131024955'; // formato: 52 + 10 dígitos sin espacios ni guiones
+
+  /* ── Helpers ── */
+  function val(id)       { return (document.getElementById(id)?.value || '').trim(); }
+  function radioVal(name){ const el = document.querySelector(`input[name="${name}"]:checked`); return el ? el.value : ''; }
+
+  function formatPeso(num) {
+    if (!num) return 'No indicado';
+    return '$' + Number(num).toLocaleString('es-MX');
+  }
+
+  function clearInvalid() {
+    document.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+  }
+
+  function markInvalid(ids, pillGroupIds) {
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('invalid');
+    });
+    pillGroupIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('invalid');
+    });
+  }
+
+  function showMsg(tipo, texto) {
+    const box = document.getElementById('msg-validacion');
+    box.className = tipo;
+    box.textContent = texto;
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  /* ── Validación y envío ── */
+  function enviarWhatsApp() {
+    clearInvalid();
+
+    const nombre     = val('nombre');
+    const telefono   = val('telefono');
+    const operacion  = radioVal('operacion');
+    const tipo       = radioVal('tipo');
+    const presMin    = val('pres-min');
+    const presMax    = val('pres-max');
+    const zona       = val('zona');
+
+    const errores   = [];
+    const idsInv    = [];
+    const pillsInv  = [];
+
+    if (!nombre)    { errores.push('Nombre completo'); idsInv.push('nombre'); }
+    if (!telefono)  { errores.push('Teléfono / WhatsApp'); idsInv.push('telefono'); }
+    if (!operacion) { errores.push('Tipo de operación (venta / renta)'); pillsInv.push('operacion-group'); }
+    if (!tipo)      { errores.push('Tipo de propiedad'); pillsInv.push('tipo-group'); }
+    if (!presMin && !presMax) {
+      errores.push('Presupuesto (mínimo o máximo)');
+      idsInv.push('pres-min', 'pres-max');
+    }
+    if (!zona)      { errores.push('Zona o ubicación de búsqueda'); idsInv.push('zona'); }
+
+    if (errores.length > 0) {
+      markInvalid(idsInv, pillsInv);
+      showMsg('error', '⚠ Por favor completa los siguientes campos obligatorios:\n' + errores.map(e => '• ' + e).join('\n'));
+      return;
+    }
+
+    /* Campos opcionales */
+    const tiempo          = radioVal('tiempo')         || 'No indicado';
+    const uso             = radioVal('uso')            || 'No indicado';
+    const recamaras       = radioVal('recamaras')      || 'No indicado';
+    const banos           = radioVal('banos')          || 'No indicado';
+    const estacionamiento = radioVal('estacionamiento')|| 'No indicado';
+    const requisitos      = val('requisitos')          || 'Ninguno';
+    const comentarios     = val('comentarios')         || 'Ninguno';
+
+    /* Emojis generados en tiempo de ejecución para garantizar encoding correcto */
+    const ic = {
+      persona   : String.fromCodePoint(0x1F464), // 👤
+      telefono  : String.fromCodePoint(0x1F4F1), // 📱
+      llave     : String.fromCodePoint(0x1F511), // 🔑
+      casa      : String.fromCodePoint(0x1F3E0), // 🏠
+      dinero    : String.fromCodePoint(0x1F4B0), // 💰
+      pin       : String.fromCodePoint(0x1F4CD), // 📍
+      calendario: String.fromCodePoint(0x1F4C5), // 📅
+      objetivo  : String.fromCodePoint(0x1F3AF), // 🎯
+      cama      : String.fromCodePoint(0x1F6CF), // 🛏
+      ducha     : String.fromCodePoint(0x1F6BF), // 🚿
+      auto      : String.fromCodePoint(0x1F697), // 🚗
+      estrella  : String.fromCodePoint(0x2728),  // ✨
+      burbuja   : String.fromCodePoint(0x1F4AC), // 💬
+    };
+
+    const mensaje =
+`Hola, me gustaría recibir opciones de propiedades con la siguiente información:
+
+${ic.persona} *Nombre:* ${nombre}
+${ic.telefono} *Teléfono:* ${telefono}
+${ic.llave} *Operación:* ${operacion}
+${ic.casa} *Tipo de propiedad:* ${tipo}
+${ic.dinero} *Presupuesto mínimo:* ${formatPeso(presMin)}
+${ic.dinero} *Presupuesto máximo:* ${formatPeso(presMax)}
+${ic.pin} *Zona de búsqueda:* ${zona}
+${ic.calendario} *Tiempo estimado:* ${tiempo}
+${ic.objetivo} *Uso principal:* ${uso}
+${ic.cama} *Recámaras:* ${recamaras}
+${ic.ducha} *Baños:* ${banos}
+${ic.auto} *Estacionamiento:* ${estacionamiento}
+${ic.estrella} *Requisitos especiales:* ${requisitos}
+${ic.burbuja} *Comentarios adicionales:* ${comentarios}`;
+
+    const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+    showMsg('success', '¡Perfecto! Abriendo WhatsApp con tu información...');
+    setTimeout(() => window.open(url, '_blank'), 600);
+  }
+
+  /* ── Quitar estado invalid al interactuar ── */
+  document.querySelectorAll('input, select, textarea').forEach(el => {
+    el.addEventListener('input', () => el.classList.remove('invalid'));
+    el.addEventListener('change', () => {
+      el.classList.remove('invalid');
+      /* quita invalid del grupo de pills al seleccionar cualquiera */
+      if (el.type === 'radio') {
+        const group = el.closest('.pill-group');
+        if (group) group.classList.remove('invalid');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
